@@ -322,6 +322,59 @@ header{background:#fffffff5;backdrop-filter:blur(12px)}
 .project.in-view:hover,.gallery-grid figure.in-view:hover{transform:translateY(-1px)}
 #evidence-viewer[open]{animation:calm-in .18s ease-out both}
 }
+
+/* Interactive editorial polish — neutral palette, motion with purpose. */
+:root{--interactive-blue:#315e96;--interactive-ring:#8faed4}
+.hero h1 span{color:var(--interactive-blue)}
+.hero .intro .eyebrow{display:inline-flex;align-items:center;gap:9px}
+.hero .intro .eyebrow:before{content:"";width:20px;height:2px;background:var(--interactive-blue);flex:none}
+.hero .profile{border-color:#d4dfec}
+.profileTop .portrait{overflow:hidden}
+.profileTop .portrait img{transition:transform .45s cubic-bezier(.2,.75,.3,1)}
+@media(hover:hover){.profile:hover .portrait img{transform:scale(1.035)}}
+.highlight{position:relative;isolation:isolate;padding-right:34px;text-align:left}
+.highlight:after{content:"↗";position:absolute;top:13px;right:14px;font-size:1rem;color:var(--interactive-blue);transition:transform .2s ease}
+.highlight:focus-visible:after,.highlight:hover:after{transform:translate(2px,-2px)}
+.project{position:relative;isolation:isolate;grid-template-columns:minmax(0,1fr) 18px}
+.project:after{content:"→";width:auto;height:auto;border:0;border-radius:0;background:transparent;color:#738aa7;font-size:1.1rem;line-height:1}
+.project[aria-pressed="true"]:after{background:none;border:0;color:var(--interactive-blue)}
+.project:hover:after,.project:focus-visible:after{color:var(--interactive-blue)}
+.campaign-controls{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;padding:10px 14px;background:#fff;border-bottom:1px solid var(--line)}
+.campaign-controls span{font-size:.83rem;color:var(--muted);font-weight:650}
+.case-nav-actions{display:flex;align-items:center;gap:6px}
+.campaign-controls button{min-width:44px;min-height:42px;border:1px solid var(--line);border-radius:7px;padding:6px 12px;color:var(--navy);background:#fff;font-weight:650;font-size:.82rem}
+.campaign-controls button:hover:not(:disabled){background:var(--accent-soft);border-color:var(--interactive-ring)}
+.campaign-controls button:disabled{opacity:.4;cursor:default}
+.case .facts>div{border-top:2px solid #a8bedb}
+#case-results{scroll-margin-top:92px}
+#campaign-count{color:var(--muted);font-size:.82rem;margin:0 0 10px;font-weight:650}
+.filters button .filter-total{font-size:.75rem;font-weight:650;opacity:.8;margin-left:3px}
+.filters button{white-space:nowrap}
+.roles summary:hover{color:var(--interactive-blue)}
+.skill{transition:border-color .2s,box-shadow .2s}
+.skill:hover{border-color:#9bb3d1;box-shadow:0 6px 24px -20px #19395b}
+@keyframes editorial-enter{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes metric-enter{from{opacity:.35;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference){
+  .hero.motion-run h1,.hero.motion-run .intro .eyebrow,.hero.motion-run .intro p,.hero.motion-run .intro .actions,.hero.motion-run .profile,.hero.motion-run .highlight,.hero.motion-run .highlight:nth-child(2),.hero.motion-run .highlight:nth-child(3),.hero.motion-run .proof-label{animation:editorial-enter .68s cubic-bezier(.18,.8,.22,1) both}
+  .hero.motion-run .intro p,.hero.motion-run .profile{animation-delay:.13s}.hero.motion-run .intro .actions{animation-delay:.22s}.hero.motion-run .proof-label{animation-delay:.27s}.hero.motion-run .highlight{animation-delay:.30s}.hero.motion-run .highlight:nth-child(2){animation-delay:.40s}.hero.motion-run .highlight:nth-child(3){animation-delay:.50s}
+  [data-reveal]{transition:opacity .52s ease,transform .52s cubic-bezier(.17,.76,.24,1),border-color .22s,box-shadow .22s;transition-delay:var(--reveal-delay,0ms)}
+  .reveal-ready [data-reveal]:not(.in-view){opacity:.4;transform:translateY(16px)}
+  [data-reveal]:focus-within,[data-reveal]:hover{transition-delay:0ms}
+  .project.in-view:hover,.gallery-grid figure.in-view:hover{transform:translateY(-3px);box-shadow:0 12px 26px -21px #19395b}
+  .highlight:hover{box-shadow:0 12px 28px -23px #19395b}
+  .casehead,.casebody{animation:editorial-enter .32s ease-out both}
+  .case .facts>div{animation:metric-enter .36s ease-out both}
+  .case .facts>div:nth-child(2){animation-delay:.07s}.case .facts>div:nth-child(3){animation-delay:.14s}
+}
+@media(max-width:730px){
+  .highlight{padding-right:24px}.highlight:after{top:50%;right:2px;transform:translateY(-50%);font-size:.82rem}
+  .highlight:hover:after,.highlight:focus-visible:after{transform:translateY(-50%)}
+  .campaign-controls{padding:8px 10px}.campaign-controls button{padding:6px 9px}
+  .filters{flex-wrap:wrap}.hero .intro .eyebrow:before{width:12px}
+}
+@media(prefers-reduced-motion:reduce){.highlight:after,.profileTop .portrait img,.skill{transition:none}.highlight:hover:after{transform:none}.case .facts>div{animation:none}}
+
 </style>
 </head>
 <body id="top"><a class="skip" href="#main">Skip to content</a>
@@ -346,9 +399,9 @@ header{background:#fffffff5;backdrop-filter:blur(12px)}
 </div></section>
 <section id="work"><div class="wrap"><div class="row section-head"><div><div class="eyebrow">Paid media portfolio</div><h2>Selected campaigns</h2><p>See the challenge, the approach, the campaign results and the lessons behind each case. <a href="case-studies.html" style="color:var(--accent);text-decoration:underline">Read all case studies in text format.</a></p></div><div class="filters" aria-label="Filter projects" role="group"><button aria-pressed="true">All</button><button aria-pressed="false">Meta Ads</button><button aria-pressed="false">Google Ads</button></div></div>
 
-<p class="sr-only" role="status" id="case-status"></p><div class="deck"><div class="grid" role="group" aria-label="Campaigns"></div>
+<p class="sr-only" role="status" id="case-status"></p><div class="deck"><div><p id="campaign-count" aria-live="polite"></p><div class="grid" role="group" aria-label="Campaigns"></div></div>
 <article class="case" id="case-results" aria-label="Campaign results" tabindex="-1">
-<div id="info"></div>
+<div class="campaign-controls"><span id="case-position" aria-live="polite"></span><div class="case-nav-actions"><button id="previous-case" type="button" aria-label="Previous campaign">← Previous</button><button id="next-case" type="button" aria-label="Next campaign">Next →</button></div></div><div id="info"></div>
 </article></div>
 <section class="report-notes" id="report-notes" aria-labelledby="report-notes-title">
   <h3 id="report-notes-title">More report insights</h3>
@@ -414,6 +467,12 @@ menu.onclick=()=>toggle(!nav.classList.contains('open'));
 nav.addEventListener('click',e=>{if(e.target.closest('a'))toggle(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){toggle(false);menu.focus()}});
 const filters=[...document.querySelectorAll('.filters button')];
+filters.forEach(b=>{b.dataset.channel=b.textContent.trim();const total=b.dataset.channel==='All'?projects.length:projects.filter(p=>p.channel===b.dataset.channel).length;const badge=document.createElement('span');badge.className='filter-total';badge.textContent=' '+total;b.append(badge)});
+let currentCase=0;
+function visibleCases(){return cards.map((b,i)=>b.hidden?-1:i).filter(i=>i!==-1)}
+function moveCase(delta){const list=visibleCases(),id=list[list.indexOf(currentCase)+delta];if(id===undefined)return;show(id);if(narrow.matches)focusResults()}
+$('#previous-case').onclick=()=>moveCase(-1);
+$('#next-case').onclick=()=>moveCase(1);
 const narrow=matchMedia('(max-width: 730px)');
 function focusResults(){panel.focus({preventScroll:true});panel.scrollIntoView({block:'start'})}
 const cards=projects.map(({title,channel,rows},id)=>{
@@ -482,7 +541,12 @@ $('#closeEvidence').onclick=()=>viewer.close();
 viewer.addEventListener('close',()=>{if(lastTrigger?.isConnected)lastTrigger.focus({preventScroll:true})});
 viewer.addEventListener('click',e=>{if(e.target!==viewer)return;const b=viewer.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)viewer.close()});
 function show(id){
-  const p=projects[id];
+  const p=projects[id];currentCase=id;
+  const visible=visibleCases(),position=visible.indexOf(id);
+  $('#case-position').textContent='Case '+(position+1)+' of '+visible.length;
+  $('#campaign-count').textContent=visible.length+' campaign'+(visible.length===1?'':'s')+' · Select to explore';
+  $('#previous-case').disabled=position===0;
+  $('#next-case').disabled=position===visible.length-1;
   cards.forEach((b,j)=>b.setAttribute('aria-pressed',id===j));
   panel.setAttribute('aria-label',p.title+' campaign results');
   $('#case-status').textContent=p.title+' campaign results displayed.';
@@ -490,7 +554,7 @@ function show(id){
 }
 function filter(btn,requested){
   filters.forEach(b=>b.setAttribute('aria-pressed',b===btn));
-  cards.forEach((b,n)=>b.hidden=btn!==filters[0]&&projects[n].channel!==btn.textContent);
+  cards.forEach((b,n)=>b.hidden=btn!==filters[0]&&projects[n].channel!==btn.dataset.channel);
   show(requested??cards.findIndex(b=>!b.hidden));
 }
 filters.forEach(b=>b.onclick=()=>filter(b));
@@ -529,7 +593,7 @@ addEventListener('scroll',progress,{passive:true});addEventListener('resize',pro
 
 if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
   const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in-view');observer.unobserve(e.target)}}),{threshold:.04});
-  ['.section-head','.project','.gallery-grid figure','#about > div','#experience > div','#skills > div','#contact .wrap'].forEach(selector=>{
+  ['.section-head','.project','.gallery-grid figure','#about > div','#experience > div','#skills > div','.roles details','.skill','.report-note-grid article','#contact .wrap'].forEach(selector=>{
     document.querySelectorAll(selector).forEach((el,i)=>{
       el.style.setProperty('--reveal-delay',(i%3)*70+'ms');
       el.dataset.reveal='';observer.observe(el);
